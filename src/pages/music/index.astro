@@ -1,0 +1,57 @@
+---
+import { existsSync } from 'node:fs';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { music } from '../../lib/music';
+import { sitePath } from '../../lib/paths';
+
+const description = 'A few recordings of songs I’ve played.';
+---
+
+<BaseLayout title="Music" description={description}>
+  <header class="page-intro">
+    <h1>Music</h1>
+    <p class="intro-description">{description}</p>
+  </header>
+
+  {music.recordings.map(({ id, title }) => {
+    const path = `${music.href}${id}.mp4`;
+    const available = existsSync(`public${path}`);
+    const src = sitePath(path);
+    return (
+      <section class="recording" id={id} aria-labelledby={`${id}-title`}>
+        <h2 id={`${id}-title`}>{title}</h2>
+        {available ? (
+          <video controls playsinline preload="none" aria-labelledby={`${id}-title`}>
+            <source src={src} type="video/mp4" />
+            <a href={src}>Open the {title} video</a>
+          </video>
+        ) : (
+          <p class="muted">Video unavailable.</p>
+        )}
+      </section>
+    );
+  })}
+</BaseLayout>
+
+<style>
+  .recording {
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+  }
+
+  .recording + .recording {
+    margin-top: 2.5rem;
+  }
+
+  h2 {
+    margin-bottom: 1rem;
+  }
+
+  video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 0.5rem;
+    background: var(--surface);
+  }
+</style>

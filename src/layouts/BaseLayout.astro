@@ -1,5 +1,7 @@
 ---
 import { site } from '../config';
+import { music } from '../lib/music';
+import { sitePath } from '../lib/paths';
 import { sectionIds, sections, type Section } from '../lib/sections';
 import '../styles/global.css';
 
@@ -11,7 +13,7 @@ interface Props {
 
 const { title, description = site.description, section } = Astro.props;
 const pageTitle = title ? `${title} · ${site.name}` : site.title;
-const activeSection = section ?? sectionIds.find((id) => Astro.url.pathname.startsWith(sections[id].href));
+const activeSection = section ?? sectionIds.find((id) => Astro.url.pathname.startsWith(sitePath(sections[id].href)));
 ---
 
 <!doctype html>
@@ -25,20 +27,21 @@ const activeSection = section ?? sectionIds.find((id) => Astro.url.pathname.star
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={sitePath('/favicon.svg')} />
     <title>{pageTitle}</title>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header container">
-      <a class="site-name" href="/">{site.name}<span aria-hidden="true">.</span></a>
+      <a class="site-name" href={sitePath('/')}>{site.name}<span aria-hidden="true">.</span></a>
       <nav aria-label="Main navigation">
-        <a href="/" aria-current={Astro.url.pathname === '/' ? 'page' : undefined}>Home</a>
+        <a href={sitePath('/')} aria-current={Astro.url.pathname === sitePath('/') ? 'page' : undefined}>Home</a>
         {sectionIds.map((id) => (
-          <a href={sections[id].href} aria-current={activeSection === id ? 'page' : undefined}>
+          <a href={sitePath(sections[id].href)} aria-current={activeSection === id ? 'page' : undefined}>
             {sections[id].title}
           </a>
         ))}
+        <a href={sitePath(music.href)} aria-current={Astro.url.pathname === sitePath(music.href) ? 'page' : undefined}>Music</a>
       </nav>
     </header>
     <main id="main-content" class="container">

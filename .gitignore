@@ -2,6 +2,7 @@
 node_modules/
 dist/
 .astro/
+/public/music/*.mp4
 
 # Local configuration and logs
 .env

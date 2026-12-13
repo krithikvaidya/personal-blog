@@ -1,3 +1,6 @@
 import { defineConfig } from 'astro/config';
 
-export default defineConfig({});
+export default defineConfig({
+  site: process.env.PAGES_ORIGIN,
+  base: process.env.PAGES_BASE_PATH || '/',
+});

@@ -72,7 +72,13 @@ src/
   config.ts                Personal details and site metadata
 ```
 
+## Music recordings
+
+Run `sh scripts/assemble-music.sh` from the repository root to rebuild the two MP4s in `public/music/`. Git tracks their byte chunks under `media/music/`, and the script verifies each joined file against its SHA-256 checksum. The complete MP4s are ignored by Git. Playback requires HEVC support.
+
 ## Deploy
+
+For GitHub Pages, choose **GitHub Actions** as the source in the repository’s **Settings → Pages**. The Pages workflow joins the video chunks, builds the site at the Pages URL, and deploys on pushes to `main`. The joined MP4s exceed Cloudflare Pages’ static asset size limit.
 
 Run `npm run build` and deploy `dist/` to a static host such as Cloudflare Pages, Netlify, or Vercel. Use `npm run build` as the host's build command and `dist` as its output directory. No server adapter is needed for this static site.
 

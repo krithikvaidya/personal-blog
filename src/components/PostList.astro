@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { sitePath } from '../lib/paths';
 
 interface Props {
   posts: CollectionEntry<'blog'>[];
@@ -18,7 +19,7 @@ const dateFormat = new Intl.DateTimeFormat('en', {
 <ul class:list={['post-list', { 'post-list-compact': compact }]}>
   {posts.map((post) => (
     <li>
-      <a class="post-link" href={`/blog/${post.id}/`}>
+      <a class="post-link" href={sitePath(`/blog/${post.id}/`)}>
         {compact && (
           <time datetime={post.data.pubDate.toISOString()}>
             {dateFormat.format(post.data.pubDate)}
