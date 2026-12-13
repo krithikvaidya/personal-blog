@@ -2,7 +2,7 @@
 import PostList from '../components/PostList.astro';
 import { site } from '../config';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { music } from '../lib/music';
+import { formatRecordingDate, music } from '../lib/music';
 import { sitePath } from '../lib/paths';
 import { getPosts } from '../lib/posts';
 import { sectionIds, sections } from '../lib/sections';
@@ -39,9 +39,22 @@ const posts = await getPosts();
       <a class="text-link" href={sitePath(music.href)}>All music</a>
     </div>
     <ul class="post-list">
-      {music.recordings.map(({ id, title }) => (
-        <li><a class="text-link" href={sitePath(`${music.href}#${id}`)}>{title}</a></li>
+      {music.recordings.map(({ id, title, recordedOn }) => (
+        <li>
+          <a class="text-link" href={sitePath(`${music.href}#${id}`)}>{title}</a>
+          <time datetime={recordedOn}>{formatRecordingDate(recordedOn)}</time>
+        </li>
       ))}
     </ul>
   </section>
 </BaseLayout>
+
+<style>
+  section[aria-labelledby="music-heading"] li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    padding-block: 0.5rem;
+  }
+</style>

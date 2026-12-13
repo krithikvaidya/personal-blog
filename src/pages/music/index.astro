@@ -1,7 +1,7 @@
 ---
 import { existsSync } from 'node:fs';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { music } from '../../lib/music';
+import { formatRecordingDate, music } from '../../lib/music';
 import { sitePath } from '../../lib/paths';
 
 const description = 'A few recordings of songs I’ve played.';
@@ -13,13 +13,16 @@ const description = 'A few recordings of songs I’ve played.';
     <p class="intro-description">{description}</p>
   </header>
 
-  {music.recordings.map(({ id, title }) => {
+  {music.recordings.map(({ id, title, recordedOn }) => {
     const path = `${music.href}${id}.mp4`;
     const available = existsSync(`public${path}`);
     const src = sitePath(path);
     return (
       <section class="recording" id={id} aria-labelledby={`${id}-title`}>
-        <h2 id={`${id}-title`}>{title}</h2>
+        <header>
+          <h2 id={`${id}-title`}>{title}</h2>
+          <time datetime={recordedOn}>{formatRecordingDate(recordedOn)}</time>
+        </header>
         {available ? (
           <video controls playsinline preload="none" aria-labelledby={`${id}-title`}>
             <source src={src} type="video/mp4" />
@@ -43,7 +46,7 @@ const description = 'A few recordings of songs I’ve played.';
     margin-top: 2.5rem;
   }
 
-  h2 {
+  .recording header {
     margin-bottom: 1rem;
   }
 
