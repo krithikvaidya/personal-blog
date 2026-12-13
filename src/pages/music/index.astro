@@ -13,10 +13,12 @@ const description = 'A few recordings of songs I’ve played.';
     <p class="intro-description">{description}</p>
   </header>
 
-  {music.recordings.map(({ id, title, recordedOn }) => {
+  {music.recordings.map((recording) => {
+    const { id, title, recordedOn } = recording;
     const path = `${music.href}${id}.mp4`;
     const available = existsSync(`public${path}`);
-    const src = sitePath(path);
+    const version = 'mediaVersion' in recording ? `?v=${recording.mediaVersion}` : '';
+    const src = sitePath(path) + version;
     return (
       <section class="recording" id={id} aria-labelledby={`${id}-title`}>
         <header>
