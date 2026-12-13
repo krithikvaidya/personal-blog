@@ -14,7 +14,7 @@ const description = 'A few recordings of songs I’ve played.';
   </header>
 
   {music.recordings.map((recording) => {
-    const { id, title, recordedOn } = recording;
+    const { id, title, artist, recordedOn } = recording;
     const path = `${music.href}${id}.mp4`;
     const available = existsSync(`public${path}`);
     const version = 'mediaVersion' in recording ? `?v=${recording.mediaVersion}` : '';
@@ -23,7 +23,7 @@ const description = 'A few recordings of songs I’ve played.';
       <section class="recording" id={id} aria-labelledby={`${id}-title`}>
         <header>
           <h2 id={`${id}-title`}>{title}</h2>
-          <time datetime={recordedOn}>{formatRecordingDate(recordedOn)}</time>
+          <p class="muted">{artist} <span aria-hidden="true">·</span> <time datetime={recordedOn}>{formatRecordingDate(recordedOn)}</time></p>
         </header>
         {available ? (
           <video controls playsinline preload="none" aria-labelledby={`${id}-title`}>

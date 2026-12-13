@@ -39,9 +39,10 @@ const posts = await getPosts();
       <a class="text-link" href={sitePath(music.href)}>All music</a>
     </div>
     <ul class="post-list">
-      {music.recordings.map(({ id, title, recordedOn }) => (
+      {music.recordings.map(({ id, title, artist, recordedOn }) => (
         <li>
           <a class="text-link" href={sitePath(`${music.href}#${id}`)}>{title}</a>
+          <span class="muted">{artist}</span>
           <time datetime={recordedOn}>{formatRecordingDate(recordedOn)}</time>
         </li>
       ))}
